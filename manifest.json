@@ -2,7 +2,7 @@
   "name": "Vidnest TV",
   "version": "1.0",
   "description": "Streams TV shows from Vidnest.fun using TMDB ID",
-  "type": "movie",
+  "type": "series",
   "id": "vidnest-tv",
   "resources": [
     {
