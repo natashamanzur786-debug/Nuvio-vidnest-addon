@@ -1,0 +1,28 @@
+{
+  "name": "Vidnest TV",
+  "version": "1.0",
+  "description": "Streams TV shows from Vidnest.fun using TMDB ID",
+  "type": "movie",
+  "id": "vidnest-tv",
+  "resources": [
+    {
+      "name": "stream",
+      "types": ["series"],
+      "idPrefixes": ["tt"],
+      "handler": "vidnestHandler"
+    }
+  ],
+  "handlers": {
+    "vidnestHandler": {
+      "type": "url-builder",
+      "urlTemplate": "https://vidnest.fun/tv/{{tmdbId}}/1/1?autoPlay=true&adFree=true",
+      "transform": {
+        "tmdbId": {
+          "from": "imdbId",
+          "via": "https://api.themoviedb.org/3/find/{{imdbId}}?api_key=d85e309995ef07a956d4c8a6e484a05b&external_source=imdb_id",
+          "select": "tv_results[0].id"
+        }
+      }
+    }
+  }
+}
